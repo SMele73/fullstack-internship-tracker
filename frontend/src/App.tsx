@@ -39,9 +39,10 @@ import { useState } from "react";
 import { Box, Button, Stack } from "@mui/material";
 import Companies from "./Companies";
 import Roles from "./Roles";
+import Applications from "./Applications";
 
 export default function App() {
-    const [view, setView] = useState<"companies" | "roles">("companies");
+    const [view, setView] = useState<"companies" | "roles" | "applications">("companies");
 
     return (
         <Box>
@@ -58,9 +59,14 @@ export default function App() {
                 >
                     Roles
                 </Button>
+                <Button
+                    variant={view === "applications" ? "contained" : "outlined"}
+                    onClick={() => setView("applications")}>
+                    Applications
+                </Button>
             </Stack>
 
-            {view === "companies" ? <Companies /> : <Roles />}
+            {view === "companies" ? <Companies /> : view === "roles" ? <Roles /> : <Applications />}
         </Box>
     );
 }
