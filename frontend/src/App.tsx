@@ -35,109 +35,32 @@ function App() {
 export default App
 */
 
-import { useEffect, useState } from "react";
-import {
-    Box,
-    Button,
-    Card,
-    CardContent,
-    TextField,
-    Typography,
-    Table,
-    TableBody,
-    TableCell,
-    TableHead,
-    TableRow,
-    Stack,
-} from "@mui/material";
-
-type Company = { id: number; name: string };
+import { useState } from "react";
+import { Box, Button, Stack } from "@mui/material";
+import Companies from "./Companies";
+import Roles from "./Roles";
 
 export default function App() {
-    const [companies, setCompanies] = useState<Company[]>([]);
-    const [name, setName] = useState("");
-
-    async function loadCompanies() {
-        const res = await fetch("/api/companies");
-        if (!res.ok) {
-            const text = await res.text();
-            throw new Error(text || `HTTP ${res.status}`);
-        }
-        const data = (await res.json()) as Company[];
-        setCompanies(data);
-    }
-
-    async function addCompany() {
-        const trimmed = name.trim();
-        if (!trimmed) return;
-
-        const res = await fetch("/api/companies", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ name: trimmed }),
-        });
-
-        if (!res.ok) {
-            const text = await res.text();
-            alert(text || `Failed: HTTP ${res.status}`);
-            return;
-        }
-
-        setName("");
-        await loadCompanies();
-    }
-
-    useEffect(() => {
-        loadCompanies().catch((e) => alert(`Load failed: ${e.message}`));
-    }, []);
+    const [view, setView] = useState<"companies" | "roles">("companies");
 
     return (
-        <Box sx={{ p: 3, maxWidth: 900, mx: "auto" }}>
-            <Typography variant="h4" sx={{ mb: 2 }}>
-                Internship Tracker — Companies
-            </Typography>
+        <Box>
+            <Stack direction="row" spacing={2} sx={{ p: 2 }}>
+                <Button
+                    variant={view === "companies" ? "contained" : "outlined"}
+                    onClick={() => setView("companies")}
+                >
+                    Companies
+                </Button>
+                <Button
+                    variant={view === "roles" ? "contained" : "outlined"}
+                    onClick={() => setView("roles")}
+                >
+                    Roles
+                </Button>
+            </Stack>
 
-            <Card sx={{ mb: 2 }}>
-                <CardContent>
-                    <Stack direction="row" spacing={2} alignItems="center">
-                        <TextField
-                            label="Company name"
-                            value={name}
-                            onChange={(e) => setName(e.target.value)}
-                            fullWidth
-                        />
-                        <Button variant="contained" onClick={addCompany}>
-                            Add
-                        </Button>
-                    </Stack>
-                </CardContent>
-            </Card>
-
-            <Card>
-                <CardContent>
-                    <Table>
-                        <TableHead>
-                            <TableRow>
-                                <TableCell width={90}>ID</TableCell>
-                                <TableCell>Name</TableCell>
-                            </TableRow>
-                        </TableHead>
-                        <TableBody>
-                            {companies.map((c) => (
-                                <TableRow key={c.id}>
-                                    <TableCell>{c.id}</TableCell>
-                                    <TableCell>{c.name}</TableCell>
-                                </TableRow>
-                            ))}
-                            {companies.length === 0 && (
-                                <TableRow>
-                                    <TableCell colSpan={2}>No companies yet.</TableCell>
-                                </TableRow>
-                            )}
-                        </TableBody>
-                    </Table>
-                </CardContent>
-            </Card>
+            {view === "companies" ? <Companies /> : <Roles />}
         </Box>
     );
 }
