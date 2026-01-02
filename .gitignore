@@ -31,3 +31,9 @@ build/
 
 ### VS Code ###
 .vscode/
+
+### Local SQLite database files ###
+tracker.db
+tracker.db-wal
+tracker.db-shm
+
