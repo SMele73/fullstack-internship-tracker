@@ -18,20 +18,22 @@ public class Application {
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
-    private ApplicationStatus currentStatus;
+    private ApplicationStatus status;
 
     public Application() {}
 
-    public Application(Role role, LocalDate dateApplied, ApplicationStatus currentStatus) {
+    public Application(Role role, LocalDate dateApplied, ApplicationStatus status) {
         this.role = role;
         this.dateApplied = dateApplied;
-        this.currentStatus = currentStatus;
+        this.status = status;
     }
 
     public Long getId() {return id;}
     public Role getRole() {return role;}
     public LocalDate getDateApplied() {return dateApplied;}
-    public ApplicationStatus getCurrentStatus() {return currentStatus;}
+    public ApplicationStatus getStatus() {return status;}
 
-    public void setCurrentStatus(ApplicationStatus currentStatus) {this.currentStatus = currentStatus;}
+    public void setRole(Role role) {this.role = role;}
+    public void setDateApplied(LocalDate dateApplied) {this.dateApplied = dateApplied;}
+    public void setStatus(ApplicationStatus status) {this.status = status;}
 }

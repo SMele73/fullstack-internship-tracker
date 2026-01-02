@@ -21,20 +21,20 @@ public class ApplicationController {
     }
 
     @GetMapping
-    public List<Application> list(){
-        return applicationRepo.findAll();
+    public List<Application> list(@RequestParam(required = false) Long roleId) {
+        return roleId == null ? applicationRepo.findAll() : applicationRepo.findByRoleId(roleId);
     }
 
     public static class CreateApplicationRequest {
         @NotNull public Long roleId;
         @NotNull public LocalDate dateApplied;
-        @NotNull public ApplicationStatus currentStatus;
+        @NotNull public ApplicationStatus status;
     }
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     public Application create(@RequestBody @Valid CreateApplicationRequest request) {
         Role role = roleRepo.findById(request.roleId).orElseThrow(() -> new IllegalArgumentException("Role not found: " + request.roleId));
-        return applicationRepo.save(new Application(role, request.dateApplied, request.currentStatus));
+        return applicationRepo.save(new Application(role, request.dateApplied, request.status));
     }
 }
